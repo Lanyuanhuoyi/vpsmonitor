@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VPS Stock Monitor - Professional Dashboard</title>
+    <title>GreenCloud Tokyo Route Monitor</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
         * {
@@ -171,17 +171,7 @@
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
         }
 
-        .website-card.greencloud::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #48bb78, #38a169);
-        }
-
-        .website-card.wapac::before {
+        .website-card.iij::before {
             content: '';
             position: absolute;
             top: 0;
@@ -189,6 +179,16 @@
             right: 0;
             height: 4px;
             background: linear-gradient(90deg, #4299e1, #3182ce);
+        }
+
+        .website-card.softbank::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ed8936, #dd6b20);
         }
 
         .website-header {
@@ -209,12 +209,12 @@
             color: white;
         }
 
-        .greencloud .website-logo {
-            background: linear-gradient(135deg, #48bb78, #38a169);
+        .iij .website-logo {
+            background: linear-gradient(135deg, #4299e1, #3182ce);
         }
 
-        .wapac .website-logo {
-            background: linear-gradient(135deg, #4299e1, #3182ce);
+        .softbank .website-logo {
+            background: linear-gradient(135deg, #ed8936, #dd6b20);
         }
 
         .website-info h3 {
@@ -273,12 +273,92 @@
             font-weight: 500;
         }
 
-        /* Products Grid */
+        /* Route & Product Layout */
         .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
             margin-bottom: 3rem;
+        }
+
+        .route-section {
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+        }
+
+        .route-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .route-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .route-badge {
+            background: #edf2f7;
+            color: #2d3748;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .route-stats {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .route-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            font-size: 0.85rem;
+            color: #718096;
+        }
+
+        .route-stat strong {
+            font-size: 1.25rem;
+            color: #2d3748;
+        }
+
+        .route-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .empty-state {
+            background: #f7fafc;
+            border: 1px dashed #cbd5e0;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            color: #4a5568;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .empty-state i {
+            font-size: 2rem;
+            color: #a0aec0;
         }
 
         .product-card {
@@ -501,8 +581,27 @@
             }
 
             .products-grid {
+                gap: 2rem;
+            }
+
+            .route-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .route-stats {
+                width: 100%;
+                justify-content: space-between;
+                gap: 1rem;
+            }
+
+            .route-stat {
+                align-items: flex-start;
+            }
+
+            .route-products {
                 grid-template-columns: 1fr;
-                gap: 1.5rem;
             }
 
             .status-bar {
@@ -531,6 +630,14 @@
             .section-title h2 {
                 font-size: 1.5rem;
             }
+
+            .route-section {
+                padding: 1.5rem;
+            }
+
+            .route-title {
+                font-size: 1.25rem;
+            }
         }
     </style>
 </head>
@@ -538,9 +645,9 @@
     <header class="header">
         <div class="container">
             <div class="header-content">
-                <h1><i class="fas fa-server"></i> VPS Stock Monitor</h1>
-                <p>Professional real-time monitoring of VPS availability across multiple providers</p>
-                
+                <h1><i class="fas fa-globe-asia"></i> GreenCloud Tokyo Route Monitor</h1>
+                <p>Live tracking of GreenCloudVPS 12th Birthday Sale plans for Tokyo (IIJ &amp; Softbank) — refreshed every 30 seconds.</p>
+
                 <div class="status-bar">
                     <div class="status-item">
                         <div class="status-indicator" id="statusIndicator"></div>
@@ -551,12 +658,20 @@
                         <span id="lastUpdated">Loading...</span>
                     </div>
                     <div class="status-item">
-                        <i class="fas fa-database"></i>
-                        <span>Products: <span id="productCount">0</span></span>
+                        <i class="fas fa-layer-group"></i>
+                        <span>Plans: <span id="productCount">0</span></span>
+                    </div>
+                    <div class="status-item">
+                        <i class="fas fa-boxes-stacked"></i>
+                        <span>Available Units: <span id="availableUnits">0</span></span>
+                    </div>
+                    <div class="status-item">
+                        <i class="fas fa-rotate-right"></i>
+                        <span>Auto refresh: 30s</span>
                     </div>
                     <button class="refresh-btn" onclick="refreshData()">
-                        <i class="fas fa-sync-alt"></i>
-                        Refresh
+                        <i class="fas fa-arrows-rotate"></i>
+                        Refresh Now
                     </button>
                 </div>
             </div>
@@ -566,61 +681,13 @@
     <main class="main-content">
         <div class="container">
             <div class="section-title">
-                <h2>Monitored VPS Products</h2>
-                <p>Real-time stock and pricing information from two premium providers</p>
+                <h2>Tokyo Route Availability Overview</h2>
+                <p>Every plan from the GreenCloudVPS 12th Birthday Sale that offers Tokyo (IIJ) or Tokyo (Softbank) connectivity.</p>
             </div>
 
-            <!-- Website Cards -->
-            <div class="websites-section">
-                <div class="website-card greencloud">
-                    <div class="website-header">
-                        <div class="website-logo">
-                            <i class="fas fa-cloud"></i>
-                        </div>
-                        <div class="website-info">
-                            <h3>GreenCloudVPS</h3>
-                            <p>greencloudvps.com</p>
-                            <span class="website-status online">
-                                <i class="fas fa-circle"></i> Online
-                            </span>
-                        </div>
-                    </div>
-                    <div class="website-stats">
-                        <div class="stat">
-                            <span class="stat-number" id="greenclouds-products">2</span>
-                            <span class="stat-label">Products</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-number" id="greencloud-available">0</span>
-                            <span class="stat-label">Available</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="website-card wapac">
-                    <div class="website-header">
-                        <div class="website-logo">
-                            <i class="fas fa-server"></i>
-                        </div>
-                        <div class="website-info">
-                            <h3>WAP.AC</h3>
-                            <p>wap.ac</p>
-                            <span class="website-status online">
-                                <i class="fas fa-circle"></i> Online
-                            </span>
-                        </div>
-                    </div>
-                    <div class="website-stats">
-                        <div class="stat">
-                            <span class="stat-number" id="wapac-products">2</span>
-                            <span class="stat-label">Products</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-number" id="wapac-available">0</span>
-                            <span class="stat-label">Available</span>
-                        </div>
-                    </div>
-                </div>
+            <!-- Route Summary Cards -->
+            <div class="websites-section" id="routesSummary">
+                <!-- Summary cards injected via JavaScript -->
             </div>
 
             <div class="loading-state" id="loadingState">
@@ -649,157 +716,225 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 VPS Stock Monitor | Monitoring GreenCloudVPS & WAP.AC | Auto-refresh every 60 seconds</p>
+            <p>&copy; 2024 GreenCloud Tokyo Route Monitor | Tracking GreenCloudVPS 12th Birthday Sale | Auto-refresh every 30 seconds</p>
         </div>
     </footer>
 
     <script>
-        let refreshInterval;
-        
-        function getProviderInfo(productName) {
-            if (productName.includes('Softbank')) {
-                return { name: 'GreenCloudVPS', class: 'greencloud' };
-            } else if (productName.includes('HK') || productName.includes('TW')) {
-                return { name: 'WAP.AC', class: 'wapac' };
+        const AUTO_REFRESH_INTERVAL = 30000;
+        let refreshTimer;
+
+        function formatStockBadge(product) {
+            const stockCount = typeof product.stock_count === 'number' ? product.stock_count : null;
+            const stockLabel = product.stock || 'Unavailable';
+
+            if (stockCount === null) {
+                return `<span class="stock-unavailable"><i class="fas fa-circle-question"></i> ${stockLabel}</span>`;
             }
-            return { name: 'Unknown', class: 'unknown' };
-        }
-        
-        function formatStock(stock) {
-            if (!stock || stock === 'Not found') {
-                return '<span class="stock-unavailable"><i class="fas fa-times-circle"></i> Unavailable</span>';
+
+            if (stockCount <= 0) {
+                return '<span class="stock-unavailable"><i class="fas fa-times-circle"></i> Sold Out</span>';
             }
-            
-            const stockNum = parseInt(stock);
-            if (stockNum === 0) {
-                return '<span class="stock-unavailable"><i class="fas fa-times-circle"></i> Out of Stock</span>';
-            } else {
-                return `<span class="stock-available"><i class="fas fa-check-circle"></i> ${stock} Available</span>`;
-            }
+
+            return `<span class="stock-available"><i class="fas fa-check-circle"></i> ${stockCount} Available</span>`;
         }
-        
-        function getStockAvailability(stock) {
-            if (!stock || stock === 'Not found') {
-                return 'unavailable';
-            }
-            const stockNum = parseInt(stock);
-            return stockNum > 0 ? 'available' : 'unavailable';
-        }
-        
-        function getPurchaseButtonText(stock) {
-            if (!stock || stock === 'Not found') {
-                return 'View Product';
-            }
-            const stockNum = parseInt(stock);
-            return stockNum > 0 ? 'Buy Now' : 'View Product';
-        }
-        
-        function updateWebsiteStats(products) {
-            let greencloudsProducts = 0;
-            let greencloudsAvailable = 0;
-            let wapacProducts = 0;
-            let wapacAvailable = 0;
-            
-            products.forEach(product => {
-                if (product.product_name.includes('Softbank')) {
-                    greencloudsProducts++;
-                    const stockNum = parseInt(product.stock);
-                    if (stockNum > 0) greencloudsAvailable += stockNum;
-                } else if (product.product_name.includes('HK') || product.product_name.includes('TW')) {
-                    wapacProducts++;
-                    const stockNum = parseInt(product.stock);
-                    if (stockNum > 0) wapacAvailable += stockNum;
-                }
-            });
-            
-            document.getElementById('greenclouds-products').textContent = greencloudsProducts;
-            document.getElementById('greencloud-available').textContent = greencloudsAvailable;
-            document.getElementById('wapac-products').textContent = wapacProducts;
-            document.getElementById('wapac-available').textContent = wapacAvailable;
-        }
-        
-        function renderProducts(products) {
-            const grid = document.getElementById('productsGrid');
-            grid.innerHTML = '';
-            
-            // Update website statistics
-            updateWebsiteStats(products);
-            
-            products.forEach(product => {
-                const provider = getProviderInfo(product.product_name);
-                const card = document.createElement('div');
-                card.className = 'product-card';
-                
-                card.innerHTML = `
-                    <div class="product-header">
-                        <div class="product-name">${product.product_name}</div>
-                        <div class="product-provider">
-                            <i class="fas fa-globe"></i>
-                            <span class="provider-badge">${provider.name}</span>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <div class="info-row">
-                            <div class="info-label">
-                                <i class="fas fa-chart-bar"></i>
-                                Stock Status
-                            </div>
-                            <div class="info-value">${formatStock(product.stock)}</div>
-                        </div>
-                        <div class="info-row">
-                            <div class="info-label">
-                                <i class="fas fa-dollar-sign"></i>
-                                Price
-                            </div>
-                            <div class="info-value price-tag">${product.price}</div>
-                        </div>
-                        <div class="info-row">
-                            <div class="info-label">
-                                <i class="fas fa-calendar-alt"></i>
-                                Billing Cycle
-                            </div>
-                            <div class="info-value billing-cycle">${product.billing_cycle}</div>
-                        </div>
-                    </div>
-                    <div class="product-actions">
-                        <a href="${product.purchase_url}" target="_blank" class="purchase-btn ${getStockAvailability(product.stock)}">
+
+        function buildPurchaseAction(product) {
+            if (product.purchase_url) {
+                return `<a href="${product.purchase_url}" target="_blank" rel="noopener" class="purchase-btn available">
                             <i class="fas fa-shopping-cart"></i>
-                            ${getPurchaseButtonText(product.stock)}
-                        </a>
+                            Buy Now
+                        </a>`;
+            }
+
+            return `<span class="purchase-btn unavailable" aria-disabled="true">
+                        <i class="fas fa-ban"></i>
+                        Sold Out
+                    </span>`;
+        }
+
+        function createProductCard(product, routeLabel) {
+            const price = product.price && product.price !== 'Unknown' ? product.price : 'Unknown';
+            const billing = product.billing_cycle && product.billing_cycle !== 'Unknown' ? product.billing_cycle : 'Unknown';
+
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="product-header">
+                    <div class="product-name">${product.plan_name}</div>
+                    <div class="product-provider">
+                        <i class="fas fa-location-dot"></i>
+                        <span class="provider-badge">${product.raw_location || routeLabel}</span>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="info-row">
+                        <div class="info-label">
+                            <i class="fas fa-chart-bar"></i>
+                            Stock Status
+                        </div>
+                        <div class="info-value">${formatStockBadge(product)}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">
+                            <i class="fas fa-dollar-sign"></i>
+                            Price
+                        </div>
+                        <div class="info-value price-tag">${price}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">
+                            <i class="fas fa-calendar-alt"></i>
+                            Billing Cycle
+                        </div>
+                        <div class="info-value billing-cycle">${billing}</div>
+                    </div>
+                </div>
+                <div class="product-actions">
+                    ${buildPurchaseAction(product)}
+                </div>
+            `;
+
+            return card;
+        }
+
+        function createSummaryCard(route) {
+            const summaryCard = document.createElement('div');
+            const routeClass = route.route_name.includes('IIJ') ? 'iij' : 'softbank';
+            const iconClass = routeClass === 'iij' ? 'fa-network-wired' : 'fa-tower-cell';
+            const statusClass = route.available_units > 0 ? 'online' : 'offline';
+            const statusLabel = route.available_units > 0 ? 'Available' : 'Sold Out';
+
+            summaryCard.className = `website-card ${routeClass}`;
+            summaryCard.innerHTML = `
+                <div class="website-header">
+                    <div class="website-logo">
+                        <i class="fas ${iconClass}"></i>
+                    </div>
+                    <div class="website-info">
+                        <h3>${route.route_name}</h3>
+                        <p>${route.total_products} ${route.total_products === 1 ? 'plan' : 'plans'} monitored</p>
+                        <span class="website-status ${statusClass}">
+                            <i class="fas fa-circle"></i> ${statusLabel}
+                        </span>
+                    </div>
+                </div>
+                <div class="website-stats">
+                    <div class="stat">
+                        <span class="stat-number">${route.total_products}</span>
+                        <span class="stat-label">Total Plans</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">${route.available_products}</span>
+                        <span class="stat-label">In Stock</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">${route.available_units}</span>
+                        <span class="stat-label">Units Available</span>
+                    </div>
+                </div>
+            `;
+
+            return summaryCard;
+        }
+
+        function renderRoutes(routes = []) {
+            const summaryContainer = document.getElementById('routesSummary');
+            const grid = document.getElementById('productsGrid');
+
+            summaryContainer.innerHTML = '';
+            grid.innerHTML = '';
+
+            routes.forEach(route => {
+                summaryContainer.appendChild(createSummaryCard(route));
+
+                const section = document.createElement('section');
+                section.className = 'route-section';
+
+                const badgeLabel = route.route_name.includes('IIJ') ? 'IIJ' : 'Softbank';
+                section.innerHTML = `
+                    <div class="route-header">
+                        <div class="route-title">
+                            <span class="route-badge">${badgeLabel}</span>
+                            ${route.route_name}
+                        </div>
+                        <div class="route-stats">
+                            <div class="route-stat">
+                                <span>Total Plans</span>
+                                <strong>${route.total_products}</strong>
+                            </div>
+                            <div class="route-stat">
+                                <span>In Stock</span>
+                                <strong>${route.available_products}</strong>
+                            </div>
+                            <div class="route-stat">
+                                <span>Available Units</span>
+                                <strong>${route.available_units}</strong>
+                            </div>
+                        </div>
                     </div>
                 `;
-                
-                grid.appendChild(card);
+
+                const productsWrapper = document.createElement('div');
+                productsWrapper.className = 'route-products';
+
+                if (!route.products || route.products.length === 0) {
+                    const empty = document.createElement('div');
+                    empty.className = 'empty-state';
+                    empty.innerHTML = `
+                        <i class="fas fa-box-open"></i>
+                        <p>No plans currently listed for this route.</p>
+                    `;
+                    productsWrapper.appendChild(empty);
+                } else {
+                    route.products.forEach(product => {
+                        productsWrapper.appendChild(createProductCard(product, badgeLabel));
+                    });
+                }
+
+                section.appendChild(productsWrapper);
+                grid.appendChild(section);
             });
+
+            summaryContainer.style.display = routes.length ? 'grid' : 'none';
+            grid.style.display = routes.length ? 'flex' : 'none';
         }
-        
-        function updateStatus(status, text) {
+
+        function updateStatus(state, text) {
             const indicator = document.getElementById('statusIndicator');
             const statusText = document.getElementById('statusText');
-            
-            indicator.className = `status-indicator ${status}`;
+            indicator.className = state ? `status-indicator ${state}` : 'status-indicator';
             statusText.textContent = text;
         }
-        
+
         function showLoading() {
             document.getElementById('loadingState').style.display = 'block';
             document.getElementById('errorState').style.display = 'none';
             document.getElementById('productsGrid').style.display = 'none';
+            document.getElementById('routesSummary').style.display = 'none';
         }
-        
+
         function showError(message) {
             document.getElementById('loadingState').style.display = 'none';
             document.getElementById('errorState').style.display = 'block';
             document.getElementById('productsGrid').style.display = 'none';
+            document.getElementById('routesSummary').style.display = 'none';
             document.getElementById('errorMessage').textContent = message;
         }
-        
+
         function showProducts() {
             document.getElementById('loadingState').style.display = 'none';
             document.getElementById('errorState').style.display = 'none';
-            document.getElementById('productsGrid').style.display = 'grid';
+            document.getElementById('productsGrid').style.display = 'flex';
+            document.getElementById('routesSummary').style.display = 'grid';
         }
-        
+
+        function updateHeaderMetrics(data) {
+            document.getElementById('lastUpdated').textContent = data.last_updated ? `Updated: ${data.last_updated}` : 'Updated just now';
+            document.getElementById('productCount').textContent = data.total_products || 0;
+            document.getElementById('availableUnits').textContent = data.total_available_units || 0;
+        }
+
         function loadData() {
             fetch('/api/data')
                 .then(response => {
@@ -810,11 +945,10 @@
                 })
                 .then(data => {
                     if (data.status === 'success') {
-                        renderProducts(data.products);
+                        renderRoutes(data.routes || []);
+                        updateHeaderMetrics(data);
                         showProducts();
-                        updateStatus('', 'Online');
-                        document.getElementById('lastUpdated').textContent = `Updated: ${data.last_updated}`;
-                        document.getElementById('productCount').textContent = data.products.length;
+                        updateStatus('online', 'Online');
                     } else {
                         throw new Error(data.error || 'Unknown error occurred');
                     }
@@ -825,10 +959,10 @@
                     updateStatus('error', 'Connection Error');
                 });
         }
-        
+
         function refreshData() {
             updateStatus('loading', 'Refreshing...');
-            
+
             fetch('/api/refresh', { method: 'POST' })
                 .then(response => {
                     if (!response.ok) {
@@ -836,8 +970,7 @@
                     }
                     return response.json();
                 })
-                .then(data => {
-                    // Wait a moment then reload data
+                .then(() => {
                     setTimeout(loadData, 1000);
                 })
                 .catch(error => {
@@ -845,19 +978,16 @@
                     updateStatus('error', 'Refresh Failed');
                 });
         }
-        
-        // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showLoading();
             loadData();
-            
-            // Set up auto-refresh every minute
-            refreshInterval = setInterval(loadData, 60000);
+            refreshTimer = setInterval(loadData, AUTO_REFRESH_INTERVAL);
         });
-        
-        // Handle page visibility changes
-        document.addEventListener('visibilitychange', function() {
+
+        document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible') {
-                loadData(); // Refresh when page becomes visible
+                loadData();
             }
         });
     </script>
